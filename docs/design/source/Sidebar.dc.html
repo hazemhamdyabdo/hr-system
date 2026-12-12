@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="width: 248px; min-height: 1040px; height: 100%; box-sizing: border-box; background: #15191E; color: #C9D0D7; font-family: Inter, system-ui, sans-serif; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #F2A900; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20 9 4"></path><path d="M19 20 15 4"></path><path d="M12 6v2M12 11v2M12 16v2"></path></svg>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: #FFFFFF">HR System</span>
+      <span style="font-size: 12px; color: #98A2AD">Nile Car Rental</span>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; gap: 1px">
+        <sc-if value="{{ g.label }}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #8A95A1; padding: 0 10px 4px">{{ g.label }}</span>
+        </sc-if>
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+          <sc-if value="{{ it.on }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ it.href }}" style="display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 10px; border-radius: 8px; background: #2A3038; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none"><span>{{ it.name }}</span><span style="width: 6px; height: 6px; border-radius: 3px; background: #F2A900"></span></a>
+          </sc-if>
+          <sc-if value="{{ it.off }}" hint-placeholder-val="{{ true }}">
+            <a href="{{ it.href }}" style="display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 10px; border-radius: 8px; color: #C9D0D7; font-size: 14px; text-decoration: none"><span>{{ it.name }}</span><sc-if value="{{ it.badge }}" hint-placeholder-val="{{ false }}"><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #F2A900; color: #15191E; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ it.badge }}</span></sc-if></a>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: #1F242B">
+    <div style="width: 34px; height: 34px; border-radius: 17px; background: #0E7C74; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">MS</div>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; color: #FFFFFF; font-weight: 600">Mona Samir</span>
+      <span style="font-size: 12px; color: #98A2AD">HR Admin</span>
+    </div>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["overview","employees","roster","leave","payroll","drivers","fines"],"default":"overview"},"$preview":{"width":248,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'overview';
+    const mk = (key, name, href, badge) => ({ name, href: href || '#', on: key === a, off: key !== a, badge: badge || '' });
+    return {
+      groups: [
+        { label: '', items: [mk('overview', 'Overview', 'Overview.dc.html')] },
+        { label: 'Hire', items: [mk('jobs', 'Jobs'), mk('candidates', 'Candidates'), mk('interviews', 'Interviews'), mk('onboarding', 'Onboarding')] },
+        { label: 'People', items: [mk('employees', 'Employees', 'Employees.dc.html'), mk('branches', 'Branches and org'), mk('documents', 'Documents'), mk('assets', 'Assets')] },
+        { label: 'Time', items: [mk('roster', 'Attendance and shifts', 'Roster.dc.html'), mk('leave', 'Leave', 'Leave.dc.html', '6')] },
+        { label: 'Pay', items: [mk('payroll', 'Payroll', 'Payroll.dc.html'), mk('loans', 'Loans and advances', '#', '2')] },
+        { label: 'Compliance', items: [mk('drivers', 'Driver compliance', 'Drivers.dc.html', '7'), mk('discipline', 'Discipline'), mk('fines', 'Fines and damage', 'Fines.dc.html'), mk('offboarding', 'Offboarding')] },
+        { label: '', items: [mk('reports', 'Reports'), mk('settings', 'Settings')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
