@@ -5,8 +5,9 @@
 | | |
 |---|---|
 | Product | HR System |
-| Status | Draft, taken from the full Figma file |
-| Date | 28 November 2026 |
+| Status | Draft v2. v1 was taken from the full Figma file; v2 adds the modules agreed in product discovery |
+| Date | 12 December 2026 (v1: 28 November 2026) |
+| Reference market | Egypt. Reference customer: a car rental company with about 200 employees |
 | Source | [HR System Figma file](https://www.figma.com/design/Gi7MgZjNDWxBJAX9H2gb6L/HR-System--) |
 | Product pages | UI design, Employees Module / UI Design |
 | Audience | Product, HR operations, and engineering |
@@ -16,6 +17,18 @@ This document covers the business model drawn across the file. The Jobs module a
 Screens in `docs/brd/screenshots/` and `docs/brd/jobs/screenshots/` are the visual reference. Names, counts, and dates on those screens are sample data.
 
 Pages that are not part of the business model, and are excluded here: Foundations, Base Components, Application Components, Application Examples, inspiration, Draft, and the component board named Com.
+
+### What changed in v2
+
+v1 described what the Figma file draws. Product discovery found that the drawn modules cover recruitment and the employee record well, but leave out several core HR modules, Egyptian labour-law rules, and the needs of a workforce that does not sit at a desk. v2 adds them:
+
+- Core HR modules not drawn yet: Leave, Attendance and Shifts, Payroll, Contracts, Employee Requests, Loans and Advances, Performance, Training, and Reports (sections 23 to 30, and 33).
+- Egyptian labour compliance built into the rules (section 22).
+- Requirements for a car rental business: geofenced attendance at the garage, 24/7 shifts, driver licence and drug-test tracking, traffic fines and damage, counter commissions, seasonal staff, branches, and a mobile app (sections 24, 25, 26, 31, 32, 33).
+
+v2 sections describe requirements, not screens. They need design before build. The system stays generic: Egypt and car rental are the first configuration, not hard-coded logic. Every legal number in section 22 shall be a setting with an effective date, so the system can follow later changes in the law and serve other countries.
+
+The product scope is the people and the work they are accountable for. Bookings, pricing, vehicle maintenance planning, and delivery tracking are operations and are out of scope.
 
 ## 1. What the system is for
 
@@ -46,6 +59,27 @@ One signed-in user works inside one workspace. The sample user is Olivia Rhye. T
 | Scheduled reports | Named in the menu, no screens |
 | User reports | Named in the menu, no screens |
 | Users | Named in the menu, no screens |
+| Leave | Added in v2, not designed |
+| Attendance and Shifts | Added in v2, not designed (today only a profile tab) |
+| Payroll | Added in v2, not designed (today only a profile tab) |
+| Contracts | Added in v2, not designed |
+| Loans and Advances | Added in v2, not designed |
+| Employee Requests | Added in v2, not designed |
+| Performance | Added in v2, not designed |
+| Training and Certifications | Added in v2, not designed |
+| Driver Compliance | Added in v2, not designed |
+| Fines and Damage | Added in v2, not designed |
+| Branches | Added in v2, not designed |
+
+### 1.1 The workforce the system must serve
+
+The reference customer has three groups of people. Most of the HR load comes from the second and third.
+
+| Group | Examples | How they work |
+|---|---|---|
+| Office | HR, finance, sales, reservations | At a desk, during office hours |
+| Field | Chauffeurs, transfer drivers | From the garage, on the road, in shifts, mostly by phone |
+| Branch and garage | Counter agents, airport staff, washers, technicians | At a branch or garage, often 24/7, mostly by phone |
 
 ## 2. Who uses it
 
@@ -70,6 +104,9 @@ A role is a name, a description, an active flag, and a permission grid. The grid
 | SYS-ROLE-02 | Each role shall be active or inactive. An inactive role shall not grant access. |
 | SYS-ROLE-03 | Permissions shall be stored per area and per action, as drawn. |
 | SYS-ROLE-04 | The role list shall show how many users hold the role and when it was last updated. |
+| SYS-ROLE-05 | v2: each permission shall also have a data scope: Own record, My team, My branch, or All. The drawn grid cannot express "a team" for HR Manager or "own record" for Employee without it. |
+| SYS-ROLE-06 | v2: the permission areas shall cover every module, not only Employee, Documents, Assets, and Payroll Data. Add at least Recruitment, Leave, Attendance, Discipline, Letters, Loans, Performance, and Reports. |
+| SYS-ROLE-07 | v2: add a Branch Manager role: approves leave, shifts, and requests for the people in their branch. |
 
 ## 3. Shared behavior
 
@@ -85,6 +122,12 @@ These rules apply to every list in the file unless a module says otherwise.
 | SYS-06 | File upload shall accept PDF and DOCX up to 20 MB, show progress, allow remove, and block save while an upload is still running. Image types are additionally allowed for employee documents, as the documents list shows JPG and PNG. |
 | SYS-07 | Empty catalogs, searches with no rows, and failed loads shall be distinct. The Jobs chapter shows all three. The employee modules draw empty and no-result states for assets, documents, letters, discipline, suspension, tasks, and grades. |
 | SYS-08 | Destructive actions (delete, deactivate, cancel a journey, reject a case) shall ask the user to confirm. Several menus do not yet draw the confirm dialog. That dialog is required. |
+| SYS-09 | v2: the product shall support Arabic and English, with right-to-left layout for Arabic, on web and mobile. |
+| SYS-10 | v2: employees shall have a mobile app for self-service (section 27). Field and branch staff shall never need a desktop. |
+| SYS-11 | v2: requests (leave, loans, shift swaps, letters, data changes) shall go through a configurable approval chain: direct manager, branch manager, HR, finance. |
+| SYS-12 | v2: every create, change, approval, and deduction shall be written to an audit log with user, time, and old and new values. |
+| SYS-13 | v2: the system shall notify by in-app message, push, and email for approvals, expiries, and reminders. |
+| SYS-14 | v2: currency, labour-law values, leave types, and the work week shall be settings. The first configuration is Egypt and EGP. |
 
 ## 4. How a person moves through the system
 
@@ -259,7 +302,7 @@ The result page shows how many people were analyzed, the average score, how many
 
 Columns: name, employee number, email, department, job title, manager, status, joined date.
 
-Statuses drawn: Active, Onboarding, Offboarding, Suspended.
+Statuses drawn: Active, Onboarding, Offboarding, Suspended. v2 adds Inactive, which OFF-06 and EMP-05 already set but the design does not draw.
 
 Row actions: View, Edit, Deactivate.
 
@@ -315,6 +358,7 @@ Overview shows completion rate, tasks completed, overdue tasks, and missing docu
 | ONB-06 | Send Reminder shall notify the employee and the manager about open items. |
 | ONB-07 | Templates shall be reusable. Starting from a template shall copy its tasks and document requests onto the new journey. |
 | ONB-08 | Completing onboarding shall set the employee status to Active when they are not already active. |
+| ONB-09 | v2: every journey shall include a social-insurance registration task due within the legal window (EG-12), required courses for the role (TRN-02), and, for drivers, the driver documents (DRV-01 to DRV-03). |
 
 ## 13. Offboarding
 
@@ -325,6 +369,8 @@ HR manages exits. Counts: Total, In Progress, Clearance Blocked, Completed.
 Columns: employee, department, reason, last day, clearance, settlement, status.
 
 Reasons drawn: Resignation, Contract End, Retirement, Probation Failure, Termination.
+
+v2, Egypt: dismissal for misconduct is decided by the labour court, not by the employer alone (section 22). Termination shall therefore record the court case reference and ruling date before the case can be completed.
 
 Clearance: Cleared, In Progress, Pending, Blocked.
 
@@ -361,6 +407,9 @@ HR can approve the settlement and download it. Send Reminder and Complete Offboa
 | OFF-05 | Approve Settlement shall lock the figures. A later change shall require a new approval. |
 | OFF-06 | Complete Offboarding shall require clearance cleared and settlement approved, then set the employee inactive. |
 | OFF-07 | Cancel shall withdraw the case and restore the previous employee status. |
+| OFF-08 | v2: settlement lines shall be configurable per country. For Egypt, the settlement shall include payment for unused annual leave, open loan balances, and fines approved under section 32. End of service benefit shall be a company-policy line, not a fixed formula. |
+| OFF-09 | v2: a Termination case shall not complete without the labour-court reference (EG-09). |
+| OFF-10 | v2: offboarding shall record a structured exit reason, for the turnover report (section 33). |
 
 ## 14. Assets
 
@@ -459,6 +508,11 @@ Required: employee, violation type, incident date, severity, description. Option
 | DIS-03 | Approve, Reject, and Request info shall be a review step. Apply shall record the action as Applied. |
 | DIS-04 | A case shall remain on the employee’s Disciplinary tab. |
 | DIS-05 | Add Note shall append to the case and shall not change the status by itself. |
+| DIS-06 | v2: a case shall hold a written investigation: the employee's statement, the defence, and the investigator. A penalty shall not be applied before the employee has been heard. |
+| DIS-07 | v2: the investigation shall start within the legal window after the violation is discovered (EG-07). The case shall show a countdown. |
+| DIS-08 | v2: penalties shall be chosen from the company's penalty regulation, which lists each violation and its maximum penalty. A user may apply less than the maximum, never more. |
+| DIS-09 | v2: a pay deduction shall be blocked when it would pass the legal cap per violation or per month (EG-08). |
+| DIS-10 | v2: dismissal shall not be an Apply action. It shall open an offboarding case of type Termination (OFF-09). |
 
 ## 18. Suspension
 
@@ -523,7 +577,7 @@ The sidebar label is Salary scale. The screen is Grades.
 
 Columns: grade name, job title, minimum salary, maximum salary, allowances, employee count.
 
-Example: G-01, UX Manager, 30,000–35,000 SAR, housing allowance.
+Example: G-01, UX Manager, 30,000–35,000 SAR, housing allowance. The currency in the design is sample data. The currency shall come from settings (SYS-14); EGP for the reference customer.
 
 Allowances drawn: Housing, Transport, or none.
 
@@ -536,8 +590,171 @@ Row actions: View, Edit, Delete. Filters: job title, allowances. Header: Add New
 | GRD-03 | The salary step of Add Employee shall offer these grades, and the entered salary shall fall inside the grade range. |
 | GRD-04 | Employee count shall be the number of employees currently on that grade. |
 | GRD-05 | Deleting a grade that still has employees shall be blocked until they are moved. |
+| GRD-06 | v2: a grade minimum shall not be below the legal minimum wage in force (EG-11). |
 
-## 22. Records the modules share
+## 22. Egyptian labour compliance
+
+The reference customer is in Egypt. The rules below come from Labour Law No. 14 of 2025, which has applied since 1 September 2025 and replaced Law No. 12 of 2003, and from related decisions on wages and social insurance. They are the first legal configuration. Each number shall be a setting with an effective date (SYS-14), because the values change every year.
+
+| ID | Rule | Where the system applies it |
+|---|---|---|
+| EG-01 | Working time is at most 8 hours a day or 48 hours a week, not counting meal and rest breaks. Breaks total at least one hour, and nobody works more than 5 hours in a row. | Shift templates and rosters shall warn when a shift breaks these limits (ATT-06). |
+| EG-02 | Overtime is paid at the hourly wage plus a premium, higher at night than by day. Published summaries give +25% by day and +70% by night. One report gives 35%. The exact rates shall be confirmed against the law text (open point 13). | Payroll overtime lines (PAY-04). |
+| EG-03 | Work on the weekly rest day earns the day's pay and a replacement day off in the following week. | Attendance creates a replacement-day credit (ATT-07). |
+| EG-04 | Annual leave: 15 days in the first year, 21 days from the second year, 30 days after 10 years with the employer or from age 50, and 45 days for people with disabilities. Hazardous or remote work adds 7 days. | Leave accrual (LV-02). |
+| EG-05 | Unused annual leave shall be settled or paid at least every 3 years, and paid on exit. | Leave settlement alert (LV-06) and offboarding settlement (OFF-08). |
+| EG-06 | Maternity leave is 4 months, up to three times during service. | Leave types (LV-01). |
+| EG-07 | Discipline needs a written investigation, the employee's statement, and a chance to defend. The investigation starts within 7 days of discovering the violation. | Disciplinary cases (DIS-06, DIS-07). |
+| EG-08 | A pay deduction for a penalty is at most 5 days of basic pay per violation, and at most 5 days of basic pay in total in one month. | Disciplinary and fines (DIS-09, FIN-04). |
+| EG-09 | Dismissal for gross misconduct is decided by the specialised labour court, not by the employer alone. | Offboarding (OFF-09, DIS-10). |
+| EG-10 | An employer with 10 or more workers must have a work regulation, including a penalty table. | The system stores the regulation and its penalty table (DIS-08). |
+| EG-11 | The private-sector minimum wage becomes EGP 8,500 a month from 1 January 2027. Temporary and part-time work has an hourly minimum of EGP 34 net. The minimum annual increase is 3%. | Grades (GRD-06), payroll checks (PAY-07), contracts (CON-03). |
+| EG-12 | Social insurance under Law No. 148 of 2019 is paid on the actual wage, between a minimum and a maximum insured wage. From 1 January 2026 they are EGP 2,700 and EGP 16,700. A new hire is registered within two weeks. | Payroll (PAY-05) and onboarding task (ONB-09). |
+
+| ID | Requirement |
+|---|---|
+| EG-R1 | Every value in the table above shall be a setting with a start date, so a change in the law is a configuration change, not a release. |
+| EG-R2 | Where the system blocks an action because of a legal rule, it shall say which rule. |
+| EG-R3 | A compliance page shall list open warnings: shifts over the limit, leave balances near the 3-year settlement, investigations near the 7-day window, deductions near the monthly cap, and salaries below the minimum wage. |
+
+## 23. Leave
+
+Not drawn in v1. This is the module employees use most.
+
+| ID | Requirement |
+|---|---|
+| LV-01 | Leave types shall be configurable. The Egypt set: annual, casual, sick, maternity, exam, unpaid, and a one-day leave for a newborn child. |
+| LV-02 | Annual leave shall accrue by service length and age, as EG-04 sets, and shall add the extra days for hazardous work where the job is marked so. |
+| LV-03 | An employee shall request leave from the mobile app. The request shall go through the approval chain (SYS-11) and shall show the balance before and after. |
+| LV-04 | A branch manager shall see who else in the branch is off on the same days before approving, so a shift is not left empty. |
+| LV-05 | Approved leave shall update attendance and payroll. Unpaid leave shall reduce pay. |
+| LV-06 | The system shall warn HR before an employee's annual balance reaches the 3-year settlement point (EG-05). |
+| LV-07 | HR shall see a leave calendar by branch and department. |
+
+## 24. Attendance and shifts
+
+Today attendance is only a profile tab. For a car rental business it is a core module: airport branches run 24/7, and drivers start from the garage.
+
+| ID | Requirement |
+|---|---|
+| ATT-01 | Each work location (branch, garage, airport counter) shall have a geofence: a point and a radius. |
+| ATT-02 | An employee shall clock in and out from the mobile app. The system shall accept the punch only inside the geofence of the location of their shift. A driver cannot clock in from home. |
+| ATT-03 | A punch shall take a selfie, so one person cannot clock in for another. The app shall detect fake GPS where the phone allows it. |
+| ATT-04 | Office staff may use a fingerprint device instead. Both sources shall feed the same attendance record. |
+| ATT-05 | HR shall define shift templates (morning, evening, night, split) and build a weekly roster per branch. |
+| ATT-06 | The roster shall warn when a shift breaks the working-time limits (EG-01) and when a branch has fewer people than its minimum for a shift. |
+| ATT-07 | Work on the weekly rest day shall create a replacement day off (EG-03). |
+| ATT-08 | Employees shall request a shift swap with a colleague from the app. The branch manager approves. |
+| ATT-09 | The system shall compute late arrival, early leave, absence, overtime by day, and overtime by night, and send them to payroll. |
+| ATT-10 | A missed punch shall be corrected through a request with a reason, not by editing the record. |
+
+## 25. Payroll
+
+v1 has grade, salary, and final settlement, but no monthly payroll.
+
+| ID | Requirement |
+|---|---|
+| PAY-01 | Payroll shall run monthly per company, with a draft, a review, and an approval before it is locked. |
+| PAY-02 | A payslip shall show basic pay, allowances, overtime, commission, and every deduction with its reason. |
+| PAY-03 | Inputs shall come from the modules, not from a spreadsheet: attendance, leave, suspension, loans, fines, and commissions. |
+| PAY-04 | Overtime shall use the day and night rates in settings (EG-02). |
+| PAY-05 | Social insurance shall use the insured-wage minimum and maximum in force (EG-12). Income tax shall follow the brackets in settings. |
+| PAY-06 | Counter agents' commission on extra insurance, upgrades, and add-ons shall be imported per period and shall enter pay automatically. The commission rules shall be set per role. |
+| PAY-07 | Payroll shall flag any employee whose pay is below the minimum wage in force (EG-11). |
+| PAY-08 | Payroll shall export a bank transfer file and the social-insurance and tax reports. |
+| PAY-09 | Employees shall see their payslips in the app. |
+
+## 26. Contracts and probation
+
+| ID | Requirement |
+|---|---|
+| CON-01 | Each employee shall have a contract record: type (open-ended, fixed-term, part-time, seasonal, temporary), start date, end date, probation end, and the signed file. |
+| CON-02 | The system shall alert HR and the manager before a fixed-term contract ends and before probation ends, so a decision is made in time. |
+| CON-03 | Part-time and temporary contracts shall be paid by the hour and checked against the hourly minimum (EG-11). |
+| CON-04 | HR shall hire seasonal staff in bulk: one job, one contract template, many people, one onboarding template. Peak seasons for the reference customer are summer and holidays. |
+| CON-05 | A renewal shall create a new contract version and keep the previous one. |
+
+## 27. Employee self-service and requests
+
+The Employee role exists in v1 but has no screens. Field and branch staff need a mobile app in Arabic.
+
+| ID | Requirement |
+|---|---|
+| ESS-01 | The mobile app shall cover: clock in and out, roster, leave request and balance, payslips, loan request, letter request, and personal data change. |
+| ESS-02 | Every request shall show its status and who it is waiting on. |
+| ESS-03 | A letter request (salary certificate, employment certificate) shall use the HR Letters templates. |
+| ESS-04 | A change to personal data shall need HR approval before it applies. |
+| ESS-05 | The app shall work in Arabic by default, with English as an option. |
+
+## 28. Loans and advances
+
+| ID | Requirement |
+|---|---|
+| LOAN-01 | An employee shall request a salary advance or a loan with an amount and a number of instalments. |
+| LOAN-02 | The request shall go through the approval chain, and finance shall be the last step. |
+| LOAN-03 | Company policy shall set the maximum amount, the maximum number of instalments, and how many open loans one person may hold. |
+| LOAN-04 | Instalments shall be deducted in payroll. The balance shall be visible to the employee and to HR. |
+| LOAN-05 | An open balance shall appear in the offboarding settlement (OFF-08). |
+
+## 29. Performance
+
+| ID | Requirement |
+|---|---|
+| PRF-01 | HR shall set review cycles (annual, mid-year, end of probation) with a form per role. |
+| PRF-02 | Forms shall include measures that fit the job, such as customer rating and on-time pickups for drivers, or add-on sales for counter agents. |
+| PRF-03 | The manager rates, the employee may comment, and HR closes the cycle. |
+| PRF-04 | The result shall feed the annual increase and the end-of-probation decision (CON-02). |
+
+## 30. Training and certifications
+
+| ID | Requirement |
+|---|---|
+| TRN-01 | HR shall keep a catalogue of courses: induction, customer service, defensive driving, first aid. |
+| TRN-02 | A course may be required for a role. Onboarding shall add required courses to the journey. |
+| TRN-03 | A completed course shall store the date, the certificate, and an expiry date where the certificate expires. |
+| TRN-04 | The system shall alert before a required certificate expires. |
+
+## 31. Driver compliance
+
+A driver with an expired licence, or no valid drug-test certificate, is a legal and insurance risk for the company and for its customers.
+
+| ID | Requirement |
+|---|---|
+| DRV-01 | A driver's record shall hold the licence number, the licence type (private or professional, and the professional grade: third, second, or first), the issue date, and the expiry date. |
+| DRV-02 | Egypt requires a drug test and a medical examination to issue or renew a driving licence. The system shall store the drug-test certificate and the medical certificate with their dates. |
+| DRV-03 | The system shall store a criminal record certificate at hiring and shall ask for a new one on a cycle set by the company. |
+| DRV-04 | The system shall alert the driver, the manager, and HR before any of these documents expires. |
+| DRV-05 | When the licence or a required certificate has expired, the driver's status shall show Not cleared to drive, and the roster shall not allow driving shifts for that person. |
+| DRV-06 | The company may run random internal drug tests. The system shall pick names at random, record the result, and open a disciplinary case on a positive result. |
+| DRV-07 | Driver documents shall live in the Documents library (section 15) with their own types, so expiry counts on Overview include them. |
+
+## 32. Traffic fines and damage
+
+Fines and damage are often deducted from drivers by hand, with no record and no limit. That is a legal risk under EG-08.
+
+| ID | Requirement |
+|---|---|
+| FIN-01 | HR shall record a traffic fine or a damage incident against an employee with the date, the amount, the evidence, and the vehicle plate as free text. |
+| FIN-02 | The employee shall be told and shall be able to respond in the app before any deduction. |
+| FIN-03 | A decision shall be one of: company pays, employee pays in full, or employee pays a share. |
+| FIN-04 | A deduction shall be split into monthly instalments that respect the monthly cap (EG-08), together with any disciplinary deductions in the same month. |
+| FIN-05 | Repeated fines shall be visible on the employee's profile and may open a disciplinary case. |
+| FIN-06 | Open amounts shall appear in the offboarding settlement (OFF-08). |
+
+## 33. Branches, reports, and workforce analytics
+
+| ID | Requirement |
+|---|---|
+| BR-01 | A branch shall be an organisation unit beside the department: name, type (city, airport, garage), address, geofence, and branch manager. |
+| BR-02 | Every employee shall belong to one branch and one department. Filters on every list shall include branch. |
+| BR-03 | A branch manager shall approve the requests of the people in that branch (SYS-ROLE-07). |
+| RPT-01 | The reports named in the menu (saved, scheduled, user reports) shall be built: headcount, attendance, overtime, leave, payroll cost, loans, fines, and expiries, each by branch and department. |
+| RPT-02 | A turnover report shall show leavers by month, branch, role, and exit reason, with the turnover rate. |
+| RPT-03 | The turnover report shall estimate the cost of turnover from the hiring and training cost of each leaver. Published industry figures put the cost of replacing a car rental employee at about 1.5 times their annual pay. The factor shall be a setting. |
+| RPT-04 | An owner dashboard shall show, across all branches: headcount, attendance today, open shifts, staff cost this month, expiring driver documents, and turnover. |
+| RPT-05 | A user shall save a report and schedule it by email. |
+
+## 34. Records the modules share
 
 | Record | Owned by | Also used by |
 |---|---|---|
@@ -552,8 +769,18 @@ Row actions: View, Edit, Delete. Filters: job title, allowances. Header: Add New
 | Task | Tasks | Overview, employee profile, onboarding, offboarding |
 | Interview | Interviews | Jobs, candidate file |
 | Role | Roles | What each user is allowed to do |
+| Branch | Branches | Employees, attendance geofence, roster, approvals, every filter |
+| Leave request and balance | Leave | Attendance, payroll, roster, settlement |
+| Attendance record and shift | Attendance | Payroll, overview, reports |
+| Payroll run and payslip | Payroll | Employee app, reports, settlement |
+| Contract | Contracts | Employees, onboarding, alerts |
+| Loan | Loans | Payroll, settlement |
+| Fine or damage case | Fines | Payroll, discipline, settlement |
+| Driver document | Driver compliance (stored in Documents) | Roster, overview expiry, onboarding |
+| Course and certificate | Training | Onboarding, performance, driver compliance |
+| Legal setting | Settings (section 22) | Leave, attendance, payroll, discipline, grades |
 
-## 23. Acceptance of the whole system
+## 35. Acceptance of the whole system
 
 The system is fit for the business model when HR can:
 
@@ -563,9 +790,19 @@ The system is fit for the business model when HR can:
 4. Run onboarding to Active, and offboarding through clearance and a calculated settlement.
 5. Keep documents, assets, letters, tasks, grades, and the org chart on the same employee.
 6. Log a disciplinary case and suspend a person for a dated window.
-7. Limit each of the six roles to the permissions that were granted.
+7. Limit each role to the permissions and the data scope that were granted.
 
-## 24. Screenshot index
+Added in v2:
+
+8. An employee clocks in from the mobile app only inside the geofence of their shift location.
+9. A branch runs a 24/7 roster that respects the working-time limits and shows open shifts.
+10. An employee requests leave, a loan, a shift swap, or a letter from the app, and sees it approved.
+11. Payroll runs from attendance, leave, loans, fines, and commissions with no spreadsheet in between.
+12. A driver whose licence or drug-test certificate has expired cannot be rostered to drive.
+13. A fine or a penalty deduction cannot pass the legal monthly cap.
+14. The owner sees headcount, attendance, staff cost, expiries, and turnover for every branch on one page.
+
+## 36. Screenshot index
 
 | Module | Files |
 |---|---|
@@ -589,7 +826,7 @@ The system is fit for the business model when HR can:
 
 Further frames exist in Figma for the same modules (empty states, no-result states, template editors, clearance, assign and return asset, the other employee tabs, and the top-3 comparison). They follow the requirements in the matching section.
 
-## 25. Open points
+## 37. Open points
 
 1. Saved reports, scheduled reports, user reports, and users are in the menu and have no screens.
 2. Make Decision is spelled "Mack Decision" on the application header.
@@ -603,3 +840,13 @@ Further frames exist in Figma for the same modules (empty states, no-result stat
 10. Payroll is a profile tab and a permission area. There is no payroll module beyond grade, salary on the employee, and final settlement.
 11. Attendance is a profile tab. There is no attendance product screen beyond that tab.
 12. Jobs open points in the Jobs chapter still apply, including the meaning of Pushed and the stage labeled Applied.
+
+Added in v2:
+
+13. Overtime rates: published summaries of Law No. 14 of 2025 disagree (25% by day and 70% by night, against 35% in one report). Confirm against the law text and its executive regulation before building PAY-04.
+14. Casual leave days, sick-leave pay rules, probation length, and notice periods under the new law are not set in this document. Confirm them with a labour lawyer and enter them as settings.
+15. Income-tax brackets and social-insurance contribution rates are settings and are not written here. Confirm the current values before go-live.
+16. Points 10, 11, and 1 above are answered by sections 25, 24, and 33. They still need design.
+17. The modules in sections 23 to 33 have no Figma screens yet. Mobile app screens are needed for ESS-01.
+18. Fake-GPS detection (ATT-03) depends on what each phone platform allows. Confirm what can be detected.
+19. Commission data (PAY-06) comes from the rental or point-of-sale system. Agree the import format with the customer.
