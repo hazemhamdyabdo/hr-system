@@ -25,6 +25,7 @@ v1 described what the Figma file draws. Product discovery found that the drawn m
 - Core HR modules not drawn yet: Leave, Attendance and Shifts, Payroll, Contracts, Employee Requests, Loans and Advances, Performance, Training, and Reports (sections 23 to 30, and 33).
 - Egyptian labour compliance built into the rules (section 22).
 - One-line AI summaries on the main screens and in the employee app, in place of reading many charts (section 33.1).
+- Automation workflows, gamification (points and rewards), scheduled reports, and HR email triage (section 33.2).
 - Requirements for a car rental business: geofenced attendance at the garage, 24/7 shifts, driver licence and drug-test tracking, traffic fines and damage, counter commissions, seasonal staff, branches, and a mobile app (sections 24, 25, 26, 31, 32, 33).
 
 v2 sections describe requirements. First designs for the new identity, the main v2 web screens, and the employee mobile app (English and Arabic) are in `docs/design/` (see its README). The system stays generic: Egypt and car rental are the first configuration, not hard-coded logic. Every legal number in section 22 shall be a setting with an effective date, so the system can follow later changes in the law and serve other countries.
@@ -768,6 +769,91 @@ Owners and managers should not need to read many charts to know what matters. Ev
 | AIS-05 | The Overview summary shall list the actions it refers to as shortcuts (for example: fix a roster gap, review leave). |
 | AIS-06 | Summaries shall be available in Arabic and English and shall refresh at least every morning and after payroll or roster changes. |
 | AIS-07 | An administrator shall be able to turn AI summaries off for the whole company. |
+
+### 33.2 Automation, gamification, scheduled reports, and email
+
+This part turns routine HR work into rules that run by themselves, and good work into points that matter to employees. The full backlog, with details, acceptance notes and risks for each story, is kept in the [backlog sheet](https://claude.ai/artifact/8dmRtZbzATqSC19oEBjtyv). Point values and rewards there are starting proposals.
+
+Ground rules for gamification:
+
+- Legal leave, sick leave, maternity leave and official missions never cost points or break a streak.
+- Arriving more than 15 minutes early earns no more than arriving on time, so nobody is pushed into unpaid time before a shift (EG-01).
+- There are no negative points. Penalties follow the legal disciplinary process (EG-07, EG-08); HR may only reverse points obtained by cheating, with a written reason.
+- An extra leave day bought with points is on top of the legal annual leave, never instead of it (EG-04).
+- A cash reward is paid through payroll as a bonus line and is taxable.
+- Points are one published input to promotion, never the only one.
+
+| ID | Story | Area | Priority | Phase |
+|---|---|---|---|---|
+| GAM-01 | Points ledger for every employee | Gamification engine | Must | MVP |
+| GAM-02 | HR sets points rules without code | Gamification engine | Must | MVP |
+| GAM-03 | Points wallet in the employee app | Gamification engine | Must | MVP |
+| GAM-04 | Monthly points budget for each manager | Gamification engine | Must | MVP |
+| GAM-05 | Leave and sickness never cost points | Gamification engine | Must | MVP |
+| GAM-06 | Anti-gaming checks | Gamification engine | Must | MVP |
+| GAM-07 | Gamification on or off per company | Gamification engine | Must | MVP |
+| GAM-08 | Levels by lifetime points | Gamification engine | Should | Phase 2 |
+| GAM-09 | Badges for milestones | Gamification engine | Should | Phase 2 |
+| GAM-10 | Branch leaderboard, top 10 only | Gamification engine | Could | Phase 2 |
+| GAM-11 | Branch against branch challenges | Gamification engine | Could | Later |
+| GAM-12 | Points expiry and yearly statement | Gamification engine | Should | Phase 2 |
+| PTS-01 | Points for arriving on time | Earning rules | Must | MVP |
+| PTS-02 | Points for each year with the company | Earning rules | Must | MVP |
+| PTS-03 | Manager gives kudos for good work | Earning rules | Must | MVP |
+| PTS-04 | Peer kudos | Earning rules | Should | Phase 2 |
+| PTS-05 | Points for high customer rating | Earning rules | Should | Phase 2 |
+| PTS-06 | Points for clean driving | Earning rules | Must | MVP |
+| PTS-07 | Points for renewing papers early | Earning rules | Must | MVP |
+| PTS-08 | Points for covering an open shift | Earning rules | Should | Phase 2 |
+| PTS-09 | Points for finishing training | Earning rules | Should | Phase 2 |
+| PTS-10 | Points for a successful referral | Earning rules | Should | Phase 2 |
+| PTS-11 | Points for being an onboarding buddy | Earning rules | Could | Phase 2 |
+| PTS-12 | Points for reporting a vehicle defect | Earning rules | Could | Phase 2 |
+| PTS-13 | Points for an adopted idea | Earning rules | Could | Later |
+| RWD-01 | Rewards catalogue | Rewards | Must | MVP |
+| RWD-02 | Redeem points with approval | Rewards | Must | MVP |
+| RWD-03 | Extra leave day for points | Rewards | Must | MVP |
+| RWD-04 | Cash bonus for points through payroll | Rewards | Should | Phase 2 |
+| RWD-05 | Points count toward promotion | Rewards | Should | Phase 2 |
+| RWD-06 | First pick of shifts and days off | Rewards | Could | Phase 2 |
+| RWD-07 | Vouchers and gifts | Rewards | Could | Later |
+| RWD-08 | Recognition wall | Rewards | Could | Phase 2 |
+| AUT-01 | Workflow builder | Automation | Must | MVP |
+| AUT-02 | Run history and audit | Automation | Must | MVP |
+| AUT-03 | Driver papers expiry chain | Automation | Must | MVP |
+| AUT-04 | Probation ending | Automation | Must | MVP |
+| AUT-05 | Fixed-term contract ending | Automation | Must | MVP |
+| AUT-06 | From hire to first day | Automation | Must | MVP |
+| AUT-07 | Resignation to exit | Automation | Must | MVP |
+| AUT-08 | No-show alert | Automation | Must | MVP |
+| AUT-09 | Lateness pattern nudge | Automation | Should | Phase 2 |
+| AUT-10 | Offer open shifts automatically | Automation | Should | Phase 2 |
+| AUT-11 | Leave settlement warning | Automation | Should | Phase 2 |
+| AUT-12 | Investigation deadline reminders | Automation | Must | MVP |
+| AUT-13 | Payroll cut-off reminders | Automation | Must | MVP |
+| AUT-14 | Minimum wage change check | Automation | Should | Phase 2 |
+| AUT-15 | Letter requests handled end to end | Automation | Should | Phase 2 |
+| AUT-16 | Birthdays and work anniversaries | Automation | Could | Phase 2 |
+| REP-01 | Report scheduler | Scheduled reports | Must | MVP |
+| REP-02 | Monthly pack for the owner | Scheduled reports | Must | MVP |
+| REP-03 | Weekly report for branch managers | Scheduled reports | Should | MVP |
+| REP-04 | Monthly compliance report | Scheduled reports | Must | MVP |
+| REP-05 | Annual reports | Scheduled reports | Should | Phase 2 |
+| REP-06 | Read reminders and sign-off | Scheduled reports | Should | Phase 2 |
+| REP-07 | Statutory dates calendar | Scheduled reports | Must | MVP |
+| MAIL-01 | Connect the HR mailbox | Email | Must | Phase 2 |
+| MAIL-02 | AI finds emails that need action | Email | Must | Phase 2 |
+| MAIL-03 | Turn an email into a task with a reminder | Email | Must | Phase 2 |
+| MAIL-04 | Daily action-needed digest | Email | Should | Phase 2 |
+| MAIL-05 | Escalate overdue email tasks | Email | Should | Phase 2 |
+| MAIL-06 | AI drafts replies, people send them | Email | Must | Phase 2 |
+| MAIL-07 | Email privacy and retention | Email | Must | Phase 2 |
+| FND-01 | Notification channels | Foundation | Must | MVP |
+| FND-02 | Calendar sync for reminders | Foundation | Could | Later |
+
+Totals: 31 stories in MVP, 30 in Phase 2, 4 later.
+
+The employee app gets a points wallet (`docs/design/mobile/en/06-points.png`, `docs/design/mobile/ar/06-points.png`): balance, level, a one-line AI tip, rewards to spend on, and this month's points with the reason for each.
 
 ## 34. Records the modules share
 
