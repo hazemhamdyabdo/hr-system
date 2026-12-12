@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request leave (English)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #15191E; display: flex; flex-direction: column; padding: 20px 18px 24px; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="m-en-home.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15191E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Request leave</h1>
+  </div>
+
+  <div style="background: #15191E; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center">
+    <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #C9D0D7">Annual leave left</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #F2A900">9 days</span></span>
+    <span style="font-size: 13px; color: #C9D0D7">of 21 this year</span>
+  </div>
+
+  <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+    <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px">Type</legend>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #F2A900; color: #15191E; font: 700 14px Inter, sans-serif">Annual</button>
+      <button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 14px Inter, sans-serif">Casual</button>
+      <button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 14px Inter, sans-serif">Sick</button>
+      <button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 14px Inter, sans-serif">Other</button>
+    </div>
+  </fieldset>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="lv-from" style="font-size: 14px; font-weight: 600">From</label><input id="lv-from" value="Mon 22 Dec" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DAE0; font: 15px Inter, sans-serif; color: #15191E"></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="lv-to" style="font-size: 14px; font-weight: 600">To</label><input id="lv-to" value="Wed 24 Dec" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DAE0; font: 15px Inter, sans-serif; color: #15191E"></div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="lv-note" style="font-size: 14px; font-weight: 600">Note <span style="font-weight: 400; color: #5B6570">(optional)</span></label>
+    <textarea id="lv-note" rows="3" placeholder="Anything your manager should know" style="box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid #D5DAE0; font: 15px Inter, sans-serif; resize: none"></textarea>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+    <span style="font-weight: 700">3 days · 6 days left after this</span>
+    <span style="color: #5B6570">Goes to Sherif Lotfy, then HR. You will get a notification.</span>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+  <button style="height: 56px; border-radius: 14px; border: 0; background: #F2A900; color: #15191E; font: 700 17px Inter, sans-serif">Send request</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

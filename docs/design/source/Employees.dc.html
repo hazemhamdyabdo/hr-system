@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Employees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7C74}a:hover{color:#0B5F59}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{font-size:12px;font-weight:600;color:#5B6570;text-align:left;padding:10px 16px;border-bottom:1px solid #E1E5E9;background:#F8F9FA}
+.t td{padding:10px 16px;border-bottom:1px solid #EEF0F2;vertical-align:middle}
+.t tbody th{background:#FFFFFF;font-size:14px;color:#15191E;border-bottom:1px solid #EEF0F2;padding:10px 16px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #15191E">
+  <dc-import name="Sidebar" active="employees" hint-size="248px,1040px"></dc-import>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Employees</h1>
+        <span style="font-size: 14px; color: #5B6570">200 people across 6 branches</span>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #15191E">Export</button>
+        <button style="height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #F2A900; font: 600 14px Inter, sans-serif; color: #15191E">Add employee</button>
+      </div>
+    </header>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #15191E; color: #FFFFFF; font: 600 13px Inter, sans-serif">All · 200</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Active · 181</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Onboarding · 9</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Offboarding · 4</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Suspended · 2</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Not cleared to drive · 2</button>
+      <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D5DAE0; background: #FFFFFF; color: #15191E; font: 500 13px Inter, sans-serif">Inactive · 46</button>
+    </div>
+
+    <section style="background: #FFFFFF; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <label for="emp-q" style="position: absolute; left: -9999px">Search</label>
+        <input id="emp-q" placeholder="Search name, employee no. or phone" style="flex: 1 1 280px; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #D5DAE0; font: 14px Inter, sans-serif">
+        <label for="emp-br" style="position: absolute; left: -9999px">Branch</label>
+        <select id="emp-br" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 14px Inter, sans-serif"><option>All branches</option></select>
+        <label for="emp-dep" style="position: absolute; left: -9999px">Department</label>
+        <select id="emp-dep" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 14px Inter, sans-serif"><option>All departments</option></select>
+        <label for="emp-ct" style="position: absolute; left: -9999px">Contract</label>
+        <select id="emp-ct" style="height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 14px Inter, sans-serif"><option>All contracts</option></select>
+      </div>
+      <div style="overflow-x: auto; border: 1px solid #E1E5E9; border-radius: 12px">
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 22%">Employee</th><th scope="col" style="width: 15%">Branch</th><th scope="col" style="width: 15%">Job title</th><th scope="col" style="width: 13%">Manager</th><th scope="col" style="width: 11%">Contract</th><th scope="col" style="width: 14%">Status</th><th scope="col" style="width: 10%">Joined</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><a href="Profile.dc.html" style="display: flex; flex-direction: column; text-decoration: none; color: #15191E"><span style="font-weight: 600">Omar Nabil</span><span style="font-size: 12px; color: #5B6570">EMP-0142</span></a></th><td>Cairo Airport T3</td><td>Chauffeur</td><td>Sherif Lotfy</td><td>Fixed-term</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #FDE8E6; color: #A1271B; font-size: 12px; font-weight: 600">Not cleared to drive</span></td><td>Mar 2023</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Karim Adel</span><span style="font-size: 12px; color: #5B6570">EMP-0087</span></span></th><td>Heliopolis</td><td>Counter agent</td><td>Dina Hassan</td><td>Open-ended</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #E3F2F0; color: #0B5F59; font-size: 12px; font-weight: 600">Active</span></td><td>Jun 2021</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Salma Fawzy</span><span style="font-size: 12px; color: #5B6570">EMP-0201</span></span></th><td>New Cairo</td><td>Reservations</td><td>Ahmed Gamal</td><td>Probation</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #E6EEF8; color: #234A7A; font-size: 12px; font-weight: 600">Onboarding</span></td><td>Dec 2026</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Hany Fathy</span><span style="font-size: 12px; color: #5B6570">EMP-0056</span></span></th><td>Cairo Airport T3</td><td>Transfer driver</td><td>Sherif Lotfy</td><td>Open-ended</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #FFF4D6; color: #7A5300; font-size: 12px; font-weight: 600">Licence in 12 days</span></td><td>Jan 2020</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Mostafa Ragab</span><span style="font-size: 12px; color: #5B6570">EMP-0119</span></span></th><td>Sheikh Zayed</td><td>Technician</td><td>Rania Said</td><td>Open-ended</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #E3F2F0; color: #0B5F59; font-size: 12px; font-weight: 600">Active</span></td><td>Aug 2022</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Youssef Kamal</span><span style="font-size: 12px; color: #5B6570">EMP-0188</span></span></th><td>Hurghada Airport</td><td>Seasonal driver</td><td>Yasser Ali</td><td>Seasonal</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #E3F2F0; color: #0B5F59; font-size: 12px; font-weight: 600">Active</span></td><td>Jul 2026</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Nourhan Essam</span><span style="font-size: 12px; color: #5B6570">EMP-0031</span></span></th><td>Head office</td><td>Payroll officer</td><td>Mona Samir</td><td>Open-ended</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #E3F2F0; color: #0B5F59; font-size: 12px; font-weight: 600">Active</span></td><td>Feb 2019</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Tarek Mansour</span><span style="font-size: 12px; color: #5B6570">EMP-0094</span></span></th><td>Alexandria</td><td>Washer</td><td>Hossam Reda</td><td>Part-time</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #FDE8E6; color: #A1271B; font-size: 12px; font-weight: 600">Suspended</span></td><td>Oct 2024</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 400"><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Aya Mahmoud</span><span style="font-size: 12px; color: #5B6570">EMP-0077</span></span></th><td>Heliopolis</td><td>Counter agent</td><td>Dina Hassan</td><td>Open-ended</td><td><span style="padding: 3px 10px; border-radius: 999px; background: #EEF0F2; color: #3D4650; font-size: 12px; font-weight: 600">Offboarding</span></td><td>May 2021</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #5B6570; flex-wrap: wrap; gap: 10px">
+        <span>Showing 1 to 9 of 200</span>
+        <div style="display: flex; gap: 6px">
+          <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">Previous</button>
+          <button style="height: 36px; width: 36px; border-radius: 8px; border: 0; background: #15191E; color: #FFFFFF; font: 600 13px Inter, sans-serif">1</button>
+          <button style="height: 36px; width: 36px; border-radius: 8px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">2</button>
+          <button style="height: 36px; width: 36px; border-radius: 8px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">3</button>
+          <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">Next</button>
+        </div>
+        <span>Rows per page · 25</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

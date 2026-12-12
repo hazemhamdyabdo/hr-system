@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leave</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7C74}a:hover{color:#0B5F59}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{font-size:12px;font-weight:600;color:#5B6570;text-align:left;padding:10px 14px;border-bottom:1px solid #E1E5E9;background:#F8F9FA}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF0F2}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #15191E">
+  <dc-import name="Sidebar" active="leave" hint-size="248px,1040px"></dc-import>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Leave</h1>
+        <span style="font-size: 14px; color: #5B6570">6 requests waiting · 11 people off today</span>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 600 14px Inter, sans-serif">Leave calendar</button>
+        <button style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 600 14px Inter, sans-serif">Leave types and rules</button>
+      </div>
+    </header>
+
+    <div style="border-radius: 14px; background: #FFF4D6; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #4D3600">
+      <span><b>EG-05 · leave settlement.</b> 3 employees reach the 3-year point for unused annual leave by March 2027. Agree time off or pay the balance.</span>
+      <a href="#" style="font-weight: 600; color: #7A5300">See the 3 people</a>
+    </div>
+
+    <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start">
+      <div style="grid-column: span 2; background: #FFFFFF; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button style="height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: #15191E; color: #FFFFFF; font: 600 13px Inter, sans-serif">Waiting · 6</button>
+          <button style="height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">Approved</button>
+          <button style="height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">Rejected</button>
+          <button style="height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 500 13px Inter, sans-serif">All</button>
+        </div>
+        <div style="overflow-x: auto; border: 1px solid #E1E5E9; border-radius: 12px">
+          <table class="t">
+            <thead><tr><th scope="col" style="width: 26%">Employee</th><th scope="col" style="width: 16%">Type</th><th scope="col" style="width: 22%">Dates</th><th scope="col" style="width: 10%; text-align: right">Days</th><th scope="col" style="width: 26%">Waiting on</th></tr></thead>
+            <tbody>
+              <tr style="background: #FFFBEF"><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Karim Adel</span><span style="font-size: 12px; color: #5B6570">Heliopolis</span></span></td><td>Annual</td><td>17 to 21 Dec</td><td style="text-align: right">5</td><td>Branch manager</td></tr>
+              <tr><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Salma Fawzy</span><span style="font-size: 12px; color: #5B6570">New Cairo</span></span></td><td>Casual</td><td>15 Dec</td><td style="text-align: right">1</td><td>Direct manager</td></tr>
+              <tr><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Mostafa Ragab</span><span style="font-size: 12px; color: #5B6570">Sheikh Zayed</span></span></td><td>Sick</td><td>11 to 13 Dec</td><td style="text-align: right">3</td><td>HR · certificate</td></tr>
+              <tr><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Laila Hamed</span><span style="font-size: 12px; color: #5B6570">Cairo Airport T3</span></span></td><td>Annual</td><td>24 to 31 Dec</td><td style="text-align: right">7</td><td>Branch manager</td></tr>
+              <tr><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Ahmed Zaki</span><span style="font-size: 12px; color: #5B6570">Alexandria</span></span></td><td>Newborn</td><td>13 Dec</td><td style="text-align: right">1</td><td>HR</td></tr>
+              <tr><td><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Rana Adly</span><span style="font-size: 12px; color: #5B6570">Head office</span></span></td><td>Exam</td><td>5 to 7 Jan</td><td style="text-align: right">3</td><td>Direct manager</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; color: #5B6570">Annual leave request</span>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Karim Adel · 5 days</h2>
+          <span style="font-size: 14px; color: #3D4650">Wed 17 to Sun 21 December</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="border-radius: 12px; background: #F4F5F7; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B6570">Balance now</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">16 days</span></div>
+          <div style="border-radius: 12px; background: #F4F5F7; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B6570">After approval</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">11 days</span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+          <span style="font-weight: 600">Also off at Heliopolis</span>
+          <span style="color: #3D4650">Aya Mahmoud · 18 to 19 Dec</span>
+          <span style="color: #0B5F59; font-weight: 600">Counter still covered: 4 of 3 needed</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+          <span style="font-weight: 600">Approvals</span>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 11px; background: #0E7C74; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Direct manager · Dina Hassan</span></div>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 11px; background: #F2A900; color: #15191E; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span style="font-weight: 600">Branch manager · you</span></div>
+          <div style="display: flex; gap: 10px; align-items: center; color: #5B6570"><span style="width: 22px; height: 22px; border-radius: 11px; border: 1px solid #D5DAE0; font-size: 12px; display: flex; align-items: center; justify-content: center">3</span><span>HR records it</span></div>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button style="flex: 1; height: 44px; border-radius: 10px; border: 1px solid #D5DAE0; background: #FFFFFF; font: 600 14px Inter, sans-serif">Reject</button>
+          <button style="flex: 1; height: 44px; border-radius: 10px; border: 0; background: #F2A900; color: #15191E; font: 600 14px Inter, sans-serif">Approve</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

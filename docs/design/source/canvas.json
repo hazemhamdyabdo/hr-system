@@ -1,0 +1,237 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T13:07:06Z"
+ },
+ "title": "HR System redesign",
+ "launch": {
+  "view": "canvas",
+  "page": "identity"
+ },
+ "pages": [
+  {
+   "id": "identity",
+   "name": "Identity"
+  },
+  {
+   "id": "web",
+   "name": "Web app"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile app"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1160,
+   "title": "Visual identity",
+   "page": "identity"
+  },
+  "Sidebar.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 248,
+   "h": 1040,
+   "title": "Sidebar (component)",
+   "page": "identity"
+  },
+  "Overview.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "Overview: owner dashboard",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Employees.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "Employees",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Profile.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "Employee profile (driver)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Roster.dc.html": {
+   "x": 0,
+   "y": 1200,
+   "w": 1440,
+   "h": 1080,
+   "title": "Attendance and shifts (new)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Leave.dc.html": {
+   "x": 1520,
+   "y": 1200,
+   "w": 1440,
+   "h": 1080,
+   "title": "Leave (new)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Payroll.dc.html": {
+   "x": 3040,
+   "y": 1200,
+   "w": 1440,
+   "h": 1080,
+   "title": "Payroll run (new)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Drivers.dc.html": {
+   "x": 0,
+   "y": 2400,
+   "w": 1440,
+   "h": 1080,
+   "title": "Driver compliance (new)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "Fines.dc.html": {
+   "x": 1520,
+   "y": 2400,
+   "w": 1440,
+   "h": 1080,
+   "title": "Fines and damage (new)",
+   "page": "web",
+   "expand": "fill"
+  },
+  "m-en-home.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Home (English)",
+   "page": "mobile"
+  },
+  "m-en-clockin.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Clocked in (English)",
+   "page": "mobile"
+  },
+  "m-en-leave.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Request leave (English)",
+   "page": "mobile"
+  },
+  "m-en-payslip.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Payslip (English)",
+   "page": "mobile"
+  },
+  "m-en-requests.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "My requests (English)",
+   "page": "mobile"
+  },
+  "m-ar-home.dc.html": {
+   "x": 0,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "Home (Arabic)",
+   "page": "mobile"
+  },
+  "m-ar-clockin.dc.html": {
+   "x": 470,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "Clocked in (Arabic)",
+   "page": "mobile"
+  },
+  "m-ar-leave.dc.html": {
+   "x": 940,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "Request leave (Arabic)",
+   "page": "mobile"
+  },
+  "m-ar-payslip.dc.html": {
+   "x": 1410,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "Payslip (Arabic)",
+   "page": "mobile"
+  },
+  "m-ar-requests.dc.html": {
+   "x": 1880,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "My requests (Arabic)",
+   "page": "mobile"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Sidebar.dc.html",
+  "Overview.dc.html",
+  "Employees.dc.html",
+  "Profile.dc.html",
+  "Roster.dc.html",
+  "Leave.dc.html",
+  "Payroll.dc.html",
+  "Drivers.dc.html",
+  "Fines.dc.html",
+  "m-en-home.dc.html",
+  "m-en-clockin.dc.html",
+  "m-en-leave.dc.html",
+  "m-en-payslip.dc.html",
+  "m-en-requests.dc.html",
+  "m-ar-home.dc.html",
+  "m-ar-clockin.dc.html",
+  "m-ar-leave.dc.html",
+  "m-ar-payslip.dc.html",
+  "m-ar-requests.dc.html"
+ ],
+ "notes": {
+  "mobileEn": {
+   "x": 0,
+   "y": 0,
+   "text": "Employee app \u00b7 English",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "mobile"
+  },
+  "mobileAr": {
+   "x": 0,
+   "y": 1184,
+   "text": "Employee app \u00b7 Arabic (right to left)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "mobile"
+  }
+ },
+ "designSystems": []
+}

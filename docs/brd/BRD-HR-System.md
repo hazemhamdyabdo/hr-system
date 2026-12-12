@@ -26,7 +26,7 @@ v1 described what the Figma file draws. Product discovery found that the drawn m
 - Egyptian labour compliance built into the rules (section 22).
 - Requirements for a car rental business: geofenced attendance at the garage, 24/7 shifts, driver licence and drug-test tracking, traffic fines and damage, counter commissions, seasonal staff, branches, and a mobile app (sections 24, 25, 26, 31, 32, 33).
 
-v2 sections describe requirements, not screens. They need design before build. The system stays generic: Egypt and car rental are the first configuration, not hard-coded logic. Every legal number in section 22 shall be a setting with an effective date, so the system can follow later changes in the law and serve other countries.
+v2 sections describe requirements. First designs for the new identity, the main v2 web screens, and the employee mobile app (English and Arabic) are in `docs/design/` (see its README). The system stays generic: Egypt and car rental are the first configuration, not hard-coded logic. Every legal number in section 22 shall be a setting with an effective date, so the system can follow later changes in the law and serve other countries.
 
 The product scope is the people and the work they are accountable for. Bookings, pricing, vehicle maintenance planning, and delivery tracking are operations and are out of scope.
 
