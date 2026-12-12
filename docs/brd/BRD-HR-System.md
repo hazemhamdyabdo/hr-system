@@ -24,6 +24,7 @@ v1 described what the Figma file draws. Product discovery found that the drawn m
 
 - Core HR modules not drawn yet: Leave, Attendance and Shifts, Payroll, Contracts, Employee Requests, Loans and Advances, Performance, Training, and Reports (sections 23 to 30, and 33).
 - Egyptian labour compliance built into the rules (section 22).
+- One-line AI summaries on the main screens and in the employee app, in place of reading many charts (section 33.1).
 - Requirements for a car rental business: geofenced attendance at the garage, 24/7 shifts, driver licence and drug-test tracking, traffic fines and damage, counter commissions, seasonal staff, branches, and a mobile app (sections 24, 25, 26, 31, 32, 33).
 
 v2 sections describe requirements. First designs for the new identity, the main v2 web screens, and the employee mobile app (English and Arabic) are in `docs/design/` (see its README). The system stays generic: Egypt and car rental are the first configuration, not hard-coded logic. Every legal number in section 22 shall be a setting with an effective date, so the system can follow later changes in the law and serve other countries.
@@ -754,6 +755,20 @@ Fines and damage are often deducted from drivers by hand, with no record and no 
 | RPT-04 | An owner dashboard shall show, across all branches: headcount, attendance today, open shifts, staff cost this month, expiring driver documents, and turnover. |
 | RPT-05 | A user shall save a report and schedule it by email. |
 
+### 33.1 AI summaries
+
+Owners and managers should not need to read many charts to know what matters. Every main screen opens with one AI sentence that says what is unusual today and what to do about it. Charts stay available, one click away.
+
+| ID | Requirement |
+|---|---|
+| AIS-01 | Overview, Employees, Attendance and shifts, Leave, Payroll, Driver compliance, Fines, and the employee profile shall open with a one-line AI summary. |
+| AIS-02 | The employee mobile app shall show a one-line summary on Home and on the payslip, written for that employee. |
+| AIS-03 | A summary shall be built only from records the user is allowed to see (SYS-ROLE-05), and shall link to the numbers behind it. |
+| AIS-04 | A summary may suggest an action and link to it. It shall never approve, change, or send anything by itself. |
+| AIS-05 | The Overview summary shall list the actions it refers to as shortcuts (for example: fix a roster gap, review leave). |
+| AIS-06 | Summaries shall be available in Arabic and English and shall refresh at least every morning and after payroll or roster changes. |
+| AIS-07 | An administrator shall be able to turn AI summaries off for the whole company. |
+
 ## 34. Records the modules share
 
 | Record | Owned by | Also used by |
@@ -801,6 +816,7 @@ Added in v2:
 12. A driver whose licence or drug-test certificate has expired cannot be rostered to drive.
 13. A fine or a penalty deduction cannot pass the legal monthly cap.
 14. The owner sees headcount, attendance, staff cost, expiries, and turnover for every branch on one page.
+15. Each main screen and the employee app open with a one-line AI summary that links to its numbers and changes nothing by itself.
 
 ## 36. Screenshot index
 

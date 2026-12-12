@@ -35,12 +35,21 @@ a{color:#0E7C74}a:hover{color:#0B5F59}
       </div>
     </header>
 
-    <section aria-label="Needs attention" style="background: #15191E; color: #FFFFFF; border-radius: 16px; padding: 18px 22px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: #F2A900">Needs you today</span>
-      <a href="Drivers.dc.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none"><b>2 drivers</b> not cleared to drive</a>
-      <a href="Roster.dc.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none"><b>3 open shifts</b> at Cairo Airport tonight</a>
-      <a href="Leave.dc.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none"><b>6 leave requests</b> waiting</a>
-      <span style="font-size: 14px"><b>1 investigation</b> closes its 7-day window tomorrow</span>
+    <section aria-label="AI summary" style="background: #15191E; color: #FFFFFF; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 14px; align-items: flex-start">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #F2A900; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15191E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; font-weight: 600; color: #F2A900">AI summary · updated 07:30</span>
+          <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.35">Today is normal except Cairo Airport: Saturday night is 3 drivers short and 2 drivers can't drive. Attendance and staff cost are on track.</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-left: 50px">
+        <a href="Roster.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #F2A900; color: #15191E; font-size: 13px; font-weight: 700; text-decoration: none">Fix Saturday roster</a>
+        <a href="Drivers.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #2A3038; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">2 drivers not cleared</a>
+        <a href="Leave.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #2A3038; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">6 leave requests</a>
+        <a href="#" style="padding: 8px 14px; border-radius: 999px; background: #2A3038; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">1 investigation closes tomorrow</a>
+        <a href="#" style="padding: 8px 14px; border-radius: 999px; border: 1px solid #3A414A; color: #C9D0D7; font-size: 13px; font-weight: 600; text-decoration: none">Ask a question</a>
+      </div>
     </section>
 
     <section style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
@@ -53,17 +62,6 @@ a{color:#0E7C74}a:hover{color:#0B5F59}
     </section>
 
     <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
-      <div style="grid-column: span 2; background: #FFFFFF; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Attendance today by branch</h2><span style="font-size: 13px; color: #5B6570">present of rostered</span></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>Cairo Airport T3</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 82%; height: 12px; border-radius: 6px; background: #F2A900"></div></div><span style="text-align: right; font-weight: 600">41/50</span></div>
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>Heliopolis</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 93%; height: 12px; border-radius: 6px; background: #0E7C74"></div></div><span style="text-align: right; font-weight: 600">28/30</span></div>
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>New Cairo</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 90%; height: 12px; border-radius: 6px; background: #0E7C74"></div></div><span style="text-align: right; font-weight: 600">36/40</span></div>
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>Sheikh Zayed</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 92%; height: 12px; border-radius: 6px; background: #0E7C74"></div></div><span style="text-align: right; font-weight: 600">23/25</span></div>
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>Alexandria</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 88%; height: 12px; border-radius: 6px; background: #0E7C74"></div></div><span style="text-align: right; font-weight: 600">22/25</span></div>
-          <div style="display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px"><span>Hurghada Airport</span><div style="height: 12px; border-radius: 6px; background: #EEF0F2"><div style="width: 80%; height: 12px; border-radius: 6px; background: #F2A900"></div></div><span style="text-align: right; font-weight: 600">24/30</span></div>
-        </div>
-      </div>
       <div style="background: #FFFFFF; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
         <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Waiting on you</h2>
         <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
@@ -74,9 +72,7 @@ a{color:#0E7C74}a:hover{color:#0B5F59}
           <div style="display: flex; justify-content: space-between; gap: 8px"><span>December payroll draft</span><a href="Payroll.dc.html" style="font-weight: 600">Open</a></div>
         </div>
       </div>
-    </section>
-
-    <section style="background: #FFFFFF; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="grid-column: span 2; order: -1; background: #FFFFFF; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Branches</h2>
       <div style="overflow-x: auto; border: 1px solid #E1E5E9; border-radius: 12px">
         <table class="t">
@@ -85,11 +81,16 @@ a{color:#0E7C74}a:hover{color:#0B5F59}
             <tr><th scope="row" style="text-align: left; font-weight: 600">Cairo Airport T3</th><td>Sherif Lotfy</td><td style="text-align: right">50</td><td style="text-align: right; color: #A1271B; font-weight: 600">3</td><td style="text-align: right">3</td><td style="text-align: right">545,000</td><td style="text-align: right">24%</td></tr>
             <tr><th scope="row" style="text-align: left; font-weight: 600">Heliopolis</th><td>Dina Hassan</td><td style="text-align: right">30</td><td style="text-align: right">0</td><td style="text-align: right">1</td><td style="text-align: right">312,000</td><td style="text-align: right">12%</td></tr>
             <tr><th scope="row" style="text-align: left; font-weight: 600">New Cairo</th><td>Ahmed Gamal</td><td style="text-align: right">40</td><td style="text-align: right">0</td><td style="text-align: right">2</td><td style="text-align: right">418,000</td><td style="text-align: right">15%</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600">Sheikh Zayed</th><td>Rania Said</td><td style="text-align: right">25</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">262,000</td><td style="text-align: right">10%</td></tr>
+            <tr><th scope="row" style="text-align: left; font-weight: 600">Alexandria</th><td>Hossam Reda</td><td style="text-align: right">25</td><td style="text-align: right">0</td><td style="text-align: right">0</td><td style="text-align: right">266,000</td><td style="text-align: right">14%</td></tr>
             <tr><th scope="row" style="text-align: left; font-weight: 600">Hurghada Airport</th><td>Yasser Ali</td><td style="text-align: right">30</td><td style="text-align: right">0</td><td style="text-align: right">1</td><td style="text-align: right">301,000</td><td style="text-align: right">27%</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
     </section>
+
+    
   </main>
 </div>
 </x-dc>

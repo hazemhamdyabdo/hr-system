@@ -33,9 +33,13 @@ Principles: act on the exception, branch first, and show the rule when the law b
 
 The sidebar is regrouped as Hire, People, Time, Pay, and Compliance, with counts on items that need action.
 
+Every web screen opens with a one-line **AI summary** (BRD section 33.1). On Overview it replaces the attendance chart and comes with shortcuts to the actions it mentions.
+
 ## Employee mobile app (section 27)
 
 Five screens, each in English (`mobile/en/`) and Arabic, right to left (`mobile/ar/`): home with geofenced clock-in, clocked-in confirmation, leave request, payslip, and my requests.
+
+The app uses a grid, not stacked cards: Home is an icon grid of services (leave, advance, shift swap, letter, payslip, shifts, papers, requests), and lists are plain rows. Home and the payslip each start with a one-line AI summary for the employee.
 
 ## Not designed yet
 
