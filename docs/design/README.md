@@ -37,7 +37,7 @@ Every web screen opens with a one-line **AI summary** (BRD section 33.1). On Ove
 
 ## Employee mobile app (section 27)
 
-Five screens, each in English (`mobile/en/`) and Arabic, right to left (`mobile/ar/`): home with geofenced clock-in, clocked-in confirmation, leave request, payslip, and my requests.
+Six screens, each in English (`mobile/en/`) and Arabic, right to left (`mobile/ar/`): home with geofenced clock-in, clocked-in confirmation, leave request, payslip, my requests, and the points wallet (BRD section 33.2).
 
 The app uses a grid, not stacked cards: Home is an icon grid of services (leave, advance, shift swap, letter, payslip, shifts, papers, requests), and lists are plain rows. Home and the payslip each start with a one-line AI summary for the employee.
 

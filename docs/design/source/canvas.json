@@ -191,6 +191,22 @@
    "h": 844,
    "title": "My requests (Arabic)",
    "page": "mobile"
+  },
+  "m-en-points.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Points wallet (English)",
+   "page": "mobile"
+  },
+  "m-ar-points.dc.html": {
+   "x": 2350,
+   "y": 1484,
+   "w": 390,
+   "h": 844,
+   "title": "Points wallet (Arabic)",
+   "page": "mobile"
   }
  },
  "order": [
@@ -213,7 +229,9 @@
   "m-ar-clockin.dc.html",
   "m-ar-leave.dc.html",
   "m-ar-payslip.dc.html",
-  "m-ar-requests.dc.html"
+  "m-ar-requests.dc.html",
+  "m-en-points.dc.html",
+  "m-ar-points.dc.html"
  ],
  "notes": {
   "mobileEn": {
@@ -221,7 +239,7 @@
    "y": 0,
    "text": "Employee app \u00b7 English",
    "kind": "title1",
-   "maxW": 2270,
+   "maxW": 2740,
    "page": "mobile"
   },
   "mobileAr": {
@@ -229,7 +247,7 @@
    "y": 1184,
    "text": "Employee app \u00b7 Arabic (right to left)",
    "kind": "title1",
-   "maxW": 2270,
+   "maxW": 2740,
    "page": "mobile"
   }
  },
